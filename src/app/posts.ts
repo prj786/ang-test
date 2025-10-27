@@ -16,8 +16,8 @@ export class Posts {
     return this.Http.get(`https://jsonplaceholder.typicode.com/posts/${id}`);
   }
 
-  create(post: any) {
-    return this.Http.post('https://jsonplaceholder.typicode.com/posts', post);
+  create(comment: any, id: any) {
+    return this.Http.post(`https://jsonplaceholder.typicode.com/posts/${id}/comments`, comment);
   }
 
   comments(id: any) {

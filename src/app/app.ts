@@ -66,9 +66,11 @@ export class App {
   }
 
   addComment() {
-    this.postService.create({ email: this.email, comment: this.comment }).subscribe((post) => {
-      this.post.comments.push(post);
-    });
+    this.postService
+      .create({ email: this.email, comment: this.comment }, this.post.id)
+      .subscribe((comment) => {
+        this.post.comments.push(comment);
+      });
   }
 
   selectPost(post: any) {
